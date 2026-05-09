@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الرئيسية | دليل فعاليات الجامعة الافتراضية</title>
+  <meta name="description" content="دليل شامل لفعاليات الجامعة الافتراضية: ثقافة، رياضة، موسيقى، تكنولوجيا، تعليم وفعاليات عائلية.">
+
+  <!-- Bootstrap 5 RTL CSS عبر CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- ملف التصميم المخصص -->
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============================================================
+       شريط التنقل (Navbar) - Bootstrap Component
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="navbar-brand-icon"><i class="bi bi-calendar2-event-fill"></i></span>
+        <span>دليل الفعاليات</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-label="القائمة">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">كل الفعاليات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">عن الدليل</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">اتصل بنا</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-toggle ms-2" aria-label="تبديل الوضع الليلي">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       قسم البطل (Hero) - عنوان رئيسي + دعوة للتصفح
+       ============================================================ -->
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill bg-warning text-dark px-3 py-2 mb-3">
+            <i class="bi bi-stars"></i> أكثر من 50 فعالية شهرياً
+          </span>
+          <h1>
+            اكتشف <span class="highlight">حياتك الجامعية</span><br>
+            من خلال أبرز الفعاليات
+          </h1>
+          <p class="lead">
+            دليلك الأول لكل ما يحدث في الجامعة الافتراضية: ثقافة، رياضة، موسيقى،
+            تكنولوجيا وندوات. كل شيء في مكان واحد، منسّق وسهل التصفح.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="events.html" class="btn btn-primary-custom">
+              <i class="bi bi-grid-3x3-gap-fill"></i> تصفح الفعاليات
+            </a>
+            <a href="about.html" class="btn btn-outline-custom">تعرف على الدليل</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-visual" style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1000&q=80'); background-size: cover; background-position: center;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN: المحتوى الرئيسي للصفحة
+       ============================================================ -->
+  <main>
+
+    <!-- ====== قسم 1: سلايدر الفعاليات البارزة ====== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow"><i class="bi bi-fire"></i> الأبرز</span>
+          <h2>فعاليات بارزة هذا الأسبوع</h2>
+          <p>أهم ما لا يفوتك خلال الأيام القادمة</p>
+        </div>
+        <!-- السلايدر يُبنى ديناميكياً من main.js -->
+        <div id="featuredSlider" class="featured-slider"></div>
+      </div>
+    </section>
+
+    <!-- ====== قسم 2: التصنيفات السريعة ====== -->
+    <section class="section" style="background: var(--surface-alt);">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow"><i class="bi bi-grid-fill"></i> اختر اهتمامك</span>
+          <h2>تصنيفات الفعاليات</h2>
+          <p>تصفح الفعاليات حسب اهتماماتك</p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="events.html?cat=culture" class="category-card cat-culture" data-cat="culture">
+              <i class="bi bi-book icon"></i>
+              <span class="name">ثقافة</span>
+              <span class="count">— فعالية</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="events.html?cat=sports" class="category-card cat-sports" data-cat="sports">
+              <i class="bi bi-trophy icon"></i>
+              <span class="name">رياضة</span>
+              <span class="count">— فعالية</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="events.html?cat=music" class="category-card cat-music" data-cat="music">
+              <i class="bi bi-music-note-beamed icon"></i>
+              <span class="name">موسيقى</span>
+              <span class="count">— فعالية</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="events.html?cat=tech" class="category-card cat-tech" data-cat="tech">
+              <i class="bi bi-cpu icon"></i>
+              <span class="name">تكنولوجيا</span>
+              <span class="count">— فعالية</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="events.html?cat=education" class="category-card cat-education" data-cat="education">
+              <i class="bi bi-mortarboard icon"></i>
+              <span class="name">تعليم</span>
+              <span class="count">— فعالية</span>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="events.html?cat=family" class="category-card cat-family" data-cat="family">
+              <i class="bi bi-people icon"></i>
+              <span class="name">عائلي</span>
+              <span class="count">— فعالية</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== قسم 3: أحدث الفعاليات (شبكة كروت) ====== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow"><i class="bi bi-clock-history"></i> الجديد</span>
+          <h2>أحدث الفعاليات</h2>
+          <p>آخر ما أُضيف إلى دليل الفعاليات</p>
+        </div>
+        <div id="latestEvents" class="row"></div>
+        <div class="text-center mt-4">
+          <a href="events.html" class="btn btn-outline-custom">
+            عرض كل الفعاليات <i class="bi bi-arrow-left"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== قسم 4: تعريف الفريق (مطلوب من د. باسل) ====== -->
+    <section class="section" style="background: var(--surface-alt);">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow"><i class="bi bi-people-fill"></i> فريق العمل</span>
+          <h2>المشاركون في المشروع</h2>
+          <p>الطلاب الذين أنجزوا هذا الدليل ضمن مادة BWP401</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-sm-6 col-lg-3">
+            <div class="team-card">
+              <h5>Rand Alagha</h5>
+              <span class="id-tag">ID: rand_315984</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="team-card">
+              <h5>Hasan sliman</h5>
+              <span class="id-tag">ID: Hasan_309179</span>
+            </div>
+            </div>
+             <div class="col-sm-6 col-lg-3">
+            <div class="team-card">
+              <h5>Khatab al-Faran</h5>
+              <span class="id-tag">ID: khatab_261601</span>
+            </div>
+            </div>
+             <div class="col-sm-6 col-lg-3">
+            <div class="team-card">
+              <h5>Sedra al-Muntaha Shaheen</h5>
+              <span class="id-tag">ID: sedraalmontaha_316284</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="team-card">
+              <h5>Areej Al-Najjar</h5>
+              <span class="id-tag">ID: areej_306583</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-muted mt-4 small">
+          <i class="bi bi-info-circle"></i>
+          مادة BWP401 — دليل فعاليات الجامعة الافتراضية — إعداد د. باسل الخطيب
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       التذييل (Footer) - معلومات تواصل، روابط، حقوق نشر
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h6><i class="bi bi-calendar2-event-fill"></i> دليل الفعاليات</h6>
+          <p>دليل شامل لفعاليات الجامعة الافتراضية، يجمع كل ما تحتاج معرفته في مكان واحد.</p>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <h6>روابط سريعة</h6>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="events.html">الفعاليات</a></li>
+            <li><a href="about.html">عن الدليل</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6>التصنيفات</h6>
+          <ul>
+            <li><a href="events.html?cat=culture">ثقافة</a></li>
+            <li><a href="events.html?cat=sports">رياضة</a></li>
+            <li><a href="events.html?cat=music">موسيقى</a></li>
+            <li><a href="events.html?cat=tech">تكنولوجيا</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6>تواصل معنا</h6>
+          <ul>
+            <li><i class="bi bi-envelope-fill"></i> events@svu.edu</li>
+            <li><i class="bi bi-telephone-fill"></i> 1234 567 (963+)</li>
+            <li><i class="bi bi-geo-alt-fill"></i> الجامعة الافتراضية السورية</li>
+          </ul>
+          <div class="d-flex gap-2 mt-3">
+            <a href="#" aria-label="فيسبوك"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="تويتر"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="انستغرام"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="يوتيوب"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="mb-0">© 2026 دليل فعاليات الجامعة الافتراضية — كل الحقوق محفوظة | مشروع طلابي لمادة BWP401</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- زر العودة للأعلى (Bonus) -->
+  <button id="scrollTop" class="scroll-top" aria-label="العودة للأعلى">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap JS Bundle (يتضمن Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- ملف التفاعلية المخصص -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

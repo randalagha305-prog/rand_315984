@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كل الفعاليات | دليل فعاليات الجامعة الافتراضية</title>
+  <meta name="description" content="استعرض جميع فعاليات الجامعة الافتراضية مع إمكانية البحث والفلترة حسب التصنيف والتاريخ.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="navbar-brand-icon"><i class="bi bi-calendar2-event-fill"></i></span>
+        <span>دليل الفعاليات</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">كل الفعاليات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">عن الدليل</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">اتصل بنا</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-toggle ms-2" aria-label="تبديل الوضع الليلي">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- رأس الصفحة -->
+  <header class="hero" style="padding: 3rem 0 1.5rem;">
+    <div class="container text-center">
+      <span class="badge rounded-pill bg-warning text-dark px-3 py-2 mb-3">
+        <i class="bi bi-grid-3x3-gap-fill"></i> الكتالوج الكامل
+      </span>
+      <h1>كل <span class="highlight">الفعاليات</span></h1>
+      <p class="lead mx-auto">استكشف وفلتر بين جميع فعاليات الجامعة المتاحة الآن</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+
+        <!-- ==== شريط الفلترة والبحث ==== -->
+        <div class="filter-bar">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label for="searchInput"><i class="bi bi-search"></i> البحث</label>
+              <input type="text" id="searchInput" class="form-control" placeholder="ابحث بالاسم، المكان، أو الوصف...">
+            </div>
+            <div class="col-md-3">
+              <label for="categoryFilter"><i class="bi bi-tag-fill"></i> التصنيف</label>
+              <select id="categoryFilter" class="form-select">
+                <option value="all">كل التصنيفات</option>
+                <option value="culture">ثقافة</option>
+                <option value="sports">رياضة</option>
+                <option value="music">موسيقى</option>
+                <option value="tech">تكنولوجيا</option>
+                <option value="education">تعليم</option>
+                <option value="family">عائلي</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="dateFilter"><i class="bi bi-calendar-event"></i> ابتداءً من تاريخ</label>
+              <input type="date" id="dateFilter" class="form-control">
+            </div>
+            <div class="col-md-2">
+              <button id="resetFilters" class="btn btn-outline-custom w-100">
+                <i class="bi bi-arrow-counterclockwise"></i> إعادة ضبط
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- شريط النتائج -->
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <span class="results-count">
+            <i class="bi bi-collection"></i> <span id="resultsCount">0 فعالية</span>
+          </span>
+          <small class="text-muted">
+            <i class="bi bi-info-circle"></i> اضغط على بطاقة الفعالية لعرض كامل التفاصيل
+          </small>
+        </div>
+
+        <!-- شبكة الفعاليات (تُملأ بـ JS) -->
+        <div id="allEvents" class="row"></div>
+
+        <!-- رسالة لا توجد نتائج -->
+        <div id="noResults" class="no-results d-none">
+          <div class="icon"><i class="bi bi-search"></i></div>
+          <h4>لم نجد فعاليات مطابقة</h4>
+          <p>جرّب تعديل معايير البحث أو فلترة التصنيف.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h6><i class="bi bi-calendar2-event-fill"></i> دليل الفعاليات</h6>
+          <p>دليل شامل لفعاليات الجامعة الافتراضية، يجمع كل ما تحتاج معرفته في مكان واحد.</p>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <h6>روابط سريعة</h6>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="events.html">الفعاليات</a></li>
+            <li><a href="about.html">عن الدليل</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6>التصنيفات</h6>
+          <ul>
+            <li><a href="events.html?cat=culture">ثقافة</a></li>
+            <li><a href="events.html?cat=sports">رياضة</a></li>
+            <li><a href="events.html?cat=music">موسيقى</a></li>
+            <li><a href="events.html?cat=tech">تكنولوجيا</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6>تواصل معنا</h6>
+          <ul>
+            <li><i class="bi bi-envelope-fill"></i> events@svu.edu</li>
+            <li><i class="bi bi-telephone-fill"></i> 1234 567 (963+)</li>
+            <li><i class="bi bi-geo-alt-fill"></i> الجامعة الافتراضية السورية</li>
+          </ul>
+          <div class="d-flex gap-2 mt-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="mb-0">© 2026 دليل فعاليات الجامعة الافتراضية — كل الحقوق محفوظة | مشروع طلابي لمادة BWP401</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTop" class="scroll-top" aria-label="العودة للأعلى">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

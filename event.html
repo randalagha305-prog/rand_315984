@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">تفاصيل الفعالية | دليل فعاليات الجامعة الافتراضية</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="navbar-brand-icon"><i class="bi bi-calendar2-event-fill"></i></span>
+        <span>دليل الفعاليات</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">كل الفعاليات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">عن الدليل</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">اتصل بنا</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-toggle ms-2" aria-label="تبديل الوضع الليلي">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="eventDetail">
+    <section class="section" style="padding-top: 2rem;">
+      <div class="container">
+
+        <!-- مسار التنقل (Breadcrumb) -->
+        <nav aria-label="مسار التنقل" class="mb-3">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">الرئيسية</a></li>
+            <li class="breadcrumb-item"><a href="events.html">الفعاليات</a></li>
+            <li class="breadcrumb-item active">تفاصيل الفعالية</li>
+          </ol>
+        </nav>
+
+        <!-- البطل الكبير للفعالية -->
+        <div id="eventHero" class="event-hero" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=80');">
+          <div class="event-hero-content">
+            <span class="badge-cat" id="eventCategory">
+              <i class="bi bi-tag-fill"></i> تصنيف
+            </span>
+            <h1 id="eventTitle">عنوان الفعالية</h1>
+          </div>
+        </div>
+
+        <!-- الشبكة الرئيسية: محتوى يسار + شريط جانبي يمين -->
+        <div class="row g-4">
+
+          <!-- المحتوى الرئيسي -->
+          <div class="col-lg-8">
+
+            <!-- الوصف الكامل -->
+            <div class="event-info-card">
+              <h5><i class="bi bi-file-text"></i> وصف الفعالية</h5>
+              <p id="eventDescription" class="mb-0" style="line-height: 1.9;">
+                وصف الفعالية الكامل سيظهر هنا.
+              </p>
+            </div>
+
+            <!-- معرض الصور -->
+            <div class="event-info-card">
+              <h5><i class="bi bi-images"></i> معرض الصور</h5>
+              <div class="event-gallery">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&q=80');" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80');" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400&q=80');" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&q=80');" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1531058020387-3be344556be6?w=400&q=80');" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1527979809431-ea3d5c0c01c9?w=400&q=80');" data-bs-toggle="modal" data-bs-target="#imageModal"></div>
+              </div>
+            </div>
+
+            <!-- الموقع والخريطة -->
+            <div class="event-info-card">
+              <h5><i class="bi bi-geo-alt"></i> موقع الفعالية</h5>
+              <div class="map-placeholder">
+                <div class="pin"><i class="bi bi-geo-alt-fill"></i></div>
+                <strong id="mapLocation">قاعة المؤتمرات الرئيسية</strong>
+                <small class="text-muted mt-1">الجامعة الافتراضية السورية — دمشق</small>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- الشريط الجانبي -->
+          <div class="col-lg-4">
+
+            <!-- معلومات سريعة -->
+            <div class="event-info-card">
+              <h5><i class="bi bi-info-circle"></i> معلومات الفعالية</h5>
+              <ul class="event-info-list">
+                <li>
+                  <i class="bi bi-calendar3"></i>
+                  <div>
+                    <small class="text-muted d-block">التاريخ</small>
+                    <strong id="eventDate">--</strong>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-clock"></i>
+                  <div>
+                    <small class="text-muted d-block">الوقت</small>
+                    <strong>5:00 مساءً</strong>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <div>
+                    <small class="text-muted d-block">المكان</small>
+                    <strong id="eventLocation">--</strong>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-people-fill"></i>
+                  <div>
+                    <small class="text-muted d-block">الحضور المتوقع</small>
+                    <strong>+150 شخص</strong>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-cash-coin"></i>
+                  <div>
+                    <small class="text-muted d-block">رسوم الدخول</small>
+                    <strong class="text-success">مجاني</strong>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="d-grid gap-2 mt-3">
+                <button id="bookBtn" class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#bookModal">
+                  <i class="bi bi-bookmark-check"></i> حجز مكان (وهمي)
+                </button>
+                <button id="addToCalendar" class="btn btn-accent">
+                  <i class="bi bi-calendar-plus"></i> أضف للتقويم
+                </button>
+                <button id="shareEvent" class="btn btn-outline-custom">
+                  <i class="bi bi-share-fill"></i> شارك الفعالية
+                </button>
+              </div>
+            </div>
+
+            <!-- المنظمون -->
+            <div class="event-info-card">
+              <h5><i class="bi bi-person-badge"></i> الجهة المنظمة</h5>
+              <div class="d-flex align-items-center gap-3">
+                <div class="team-avatar" style="width: 60px; height: 60px; font-size: 1.5rem; margin: 0;">ج</div>
+                <div>
+                  <strong>إدارة شؤون الطلاب</strong>
+                  <small class="text-muted d-block">الجامعة الافتراضية</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- فعاليات ذات صلة -->
+        <div class="mt-5">
+          <div class="section-title">
+            <span class="eyebrow"><i class="bi bi-link-45deg"></i> ذات صلة</span>
+            <h2>فعاليات قد تعجبك</h2>
+          </div>
+          <div id="relatedEvents" class="row"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== Modal: حجز مكان وهمي (Bonus) ====== -->
+  <div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="bookModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="bookModalLabel">
+            <i class="bi bi-bookmark-check"></i> حجز مكان في الفعالية
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">احجز مكانك مجاناً، وستصلك تذكرة على بريدك الإلكتروني.</p>
+          <div class="mb-3">
+            <label class="form-label">الاسم الكامل</label>
+            <input type="text" class="form-control" placeholder="اكتب اسمك الكامل">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input type="email" class="form-control" placeholder="example@svu.edu">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">عدد الأشخاص</label>
+            <select class="form-select">
+              <option>1 شخص</option>
+              <option>2 أشخاص</option>
+              <option>3 أشخاص</option>
+              <option>4 أشخاص أو أكثر</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">إلغاء</button>
+          <button type="button" class="btn btn-primary-custom" data-bs-dismiss="modal" onclick="alert('تم تأكيد الحجز ✓ (وهمي)')">
+            <i class="bi bi-check-circle"></i> تأكيد الحجز
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Modal: عرض الصور كبيرة ====== -->
+  <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-0">
+          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=900&q=80" class="w-100" alt="صورة الفعالية" style="border-radius: 22px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- التذييل -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h6><i class="bi bi-calendar2-event-fill"></i> دليل الفعاليات</h6>
+          <p>دليل شامل لفعاليات الجامعة الافتراضية، يجمع كل ما تحتاج معرفته في مكان واحد.</p>
+        </div>
+        <div class="col-md-4 col-lg-2">
+          <h6>روابط سريعة</h6>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="events.html">الفعاليات</a></li>
+            <li><a href="about.html">عن الدليل</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6>التصنيفات</h6>
+          <ul>
+            <li><a href="events.html?cat=culture">ثقافة</a></li>
+            <li><a href="events.html?cat=sports">رياضة</a></li>
+            <li><a href="events.html?cat=music">موسيقى</a></li>
+            <li><a href="events.html?cat=tech">تكنولوجيا</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h6>تواصل معنا</h6>
+          <ul>
+            <li><i class="bi bi-envelope-fill"></i> events@svu.edu</li>
+            <li><i class="bi bi-geo-alt-fill"></i> الجامعة الافتراضية السورية</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="mb-0">© 2026 دليل فعاليات الجامعة الافتراضية — كل الحقوق محفوظة | مشروع طلابي لمادة BWP401</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTop" class="scroll-top" aria-label="العودة للأعلى">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
